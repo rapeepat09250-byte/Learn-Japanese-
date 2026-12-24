@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หัดญี่ปุ่น - เรียนภาษาญี่ปุ่นเบื้องต้น</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fafcfa;--card:#fff;--ink:#1d2b4a;--grid:#8db39b;--red:#c73a28;--ok:#cdeed5;--no:#f8d3ce}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141b2b;--card:#1d263b;--ink:#eef1f8;--grid:#4f7260;--red:#ff7b66;--ok:#1f5134;--no:#6b2a25}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Thai Looped',sans-serif}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+.jp{font-family:'Klee One',serif}
+header{border-bottom:3px double var(--grid);padding:36px 0 20px}
+h1{margin:0;font-size:2rem}
+h1 span{display:block;font-size:3.5rem;color:var(--red)}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+nav a{color:inherit}
+section{padding:36px 0 0;scroll-margin-top:8px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--grid);cursor:pointer;border-radius:4px;padding:6px 14px}
+button:focus-visible{outline:3px solid var(--red)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--grid);margin-top:12px}
+.chart button{border-width:.5px;border-radius:0;aspect-ratio:1;padding:0;line-height:1.3}
+.chart b{display:block;font-size:2rem}
+.list{list-style:none;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--grid);padding:10px 0}
+.list b{font-size:1.4rem;display:block}
+#q{font-size:6rem;text-align:center;border:2px dashed var(--grid);background:var(--card)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.choices .ok{background:var(--ok)}.choices .no{background:var(--no)}
+footer{padding:32px 0;text-align:center}
+fieldset{border:1px solid var(--grid);margin:12px 0}fieldset label{display:block;padding:4px}
+fieldset.ok{background:var(--ok)}fieldset.no{background:var(--no)}
+.scene{border-left:3px solid var(--grid);padding-left:12px;margin-bottom:20px}.scene button{margin:0 6px 6px 0}
+button:disabled{opacity:.55;cursor:default}
+body{background:radial-gradient(circle at 10% 0,rgba(244,143,177,.22),transparent 40%),radial-gradient(circle at 100% 40%,rgba(100,140,230,.18),transparent 45%),var(--bg);background-attachment:fixed}
+header{margin-top:16px;padding:32px 24px;border:0;border-radius:24px;color:#fff;background:linear-gradient(135deg,#25346b,#8b3f78 60%,#d6456b);position:relative;overflow:hidden}
+header::after{content:"🌸";position:absolute;right:-10px;bottom:-30px;font-size:9rem;opacity:.35}
+header h1 span{color:#ffd9e4}
+nav a{background:rgba(255,255,255,.18);padding:4px 14px;border-radius:99px;text-decoration:none;position:relative;z-index:1}
+section{background:var(--card);margin-top:24px;padding:8px 20px 24px;border-radius:20px;border-top:5px solid #d6456b}
+h2,h3{font-family:'Klee One','IBM Plex Sans Thai Looped',serif}
+h3{margin-top:32px;border-bottom:2px dashed var(--grid)}
+button{border-radius:12px;margin:2px}
+button:hover:enabled{border-color:#d6456b}
+.chart button{border-radius:0;margin:0}
+progress{width:100%;height:14px;accent-color:#d6456b}
+canvas{display:block;width:100%;max-width:300px;margin:auto;touch-action:none;border:3px solid var(--grid);border-radius:16px;background:linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,var(--bg)}
+#sound:not(:empty){position:fixed;left:16px;right:16px;bottom:16px;background:var(--no);padding:12px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span class="jp">日本語</span>หัดญี่ปุ่นจากศูนย์</h1>
+  <p>อ่านตัวอักษร ฟังเสียง จำคำทักทาย แล้วลองทำแบบทดสอบ</p>
+  <nav><a href="#kana">ตัวอักษร</a><a href="#words">คำศัพท์</a><a href="#quiz">ทายคานะ</a><a href="#lesson">N5–N1</a></nav>
+</header>
+
+<section id="kana">
+  <h2>ตัวอักษรคานะ 46 ตัว</h2>
+  <p>กดที่ตัวอักษรเพื่อฟังเสียง</p>
+  <button id="hira" aria-pressed="true">ฮิรางานะ</button>
+  <button id="kata" aria-pressed="false">คาตาคานะ</button>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section id="words">
+  <h2>คำศัพท์ที่ใช้บ่อย</h2>
+  <div id="tabs"></div>
+  <ul class="list" id="list"></ul>
+</section>
+
+<section id="quiz">
+  <h2>ตัวนี้อ่านว่าอะไร</h2>
+  <div id="q" class="jp"></div>
+  <div class="choices" id="choices"></div>
+  <p id="msg" aria-live="polite"></p>
+  <button id="next">ข้อถัดไป</button>
+</section>
+<section id="lesson">
+<h2>บทเรียนตามระดับ</h2><p id="status"></p><progress id="bar" max="5" value="0"></progress><div id="levels"></div>
+<h3>คำศัพท์</h3><ul class="list" id="vocab"></ul>
+<button id="ex1">ทำแบบฝึกหัดคำศัพท์</button><div id="box1"></div>
+<h3>แต่งประโยคตามสถานการณ์</h3><div id="scenes"></div>
+<h3>มินิเกมจับคู่</h3><button id="play">เริ่มเกม</button><p id="gmsg" aria-live="polite"></p><div class="choices" id="game"></div>
+<h3>เกมฝึกเขียน</h3>
+<canvas id="pad" width="300" height="300"></canvas><p id="wmsg" aria-live="polite"></p>
+<button id="check">ตรวจคะแนน</button> <button id="clear">ลบ</button> <button id="other">ตัวใหม่</button> <button id="say">ฟังเสียง</button>
+<h3>จำลองสอบ (5 ข้อ 3 นาที)</h3><button id="exam">เริ่มสอบ</button><p id="clock"></p><div id="box2"></div>
+</section>
+<div id="sound" role="status"></div><footer>หัดวันละนิด がんばって!</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const hira="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや ゆ よらりるれろわ   をん";
+const romaji="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya _ yu _ yo ra ri ru re ro wa _ _ _ wo n".split(" ");
+// คาตาคานะอยู่ห่างจากฮิรางานะ 0x60 ในตาราง Unicode
+const toKata=c=>String.fromCharCode(c.charCodeAt(0)+0x60);
+let kata=false;
+
+let utter;
+function speak(text){
+  const say=$("sound");
+  if(!window.speechSynthesis){say.textContent="เบราว์เซอร์นี้ไม่รองรับเสียง กรุณาเปิดด้วย Safari หรือ Chrome";return}
+  const sy=speechSynthesis,voices=sy.getVoices(),ja=voices.find(v=>v.lang.startsWith("ja"));
+  if(sy.speaking||sy.pending)sy.cancel();
+  utter=new SpeechSynthesisUtterance(text);
+  utter.lang="ja-JP";utter.rate=.8;utter.volume=1;
+  if(ja)utter.voice=ja;
+  say.textContent=voices.length&&!ja?"เครื่องนี้ยังไม่มีเสียงภาษาญี่ปุ่น ให้เพิ่มในการตั้งค่าเสียงของเครื่อง":"";
+  sy.resume();sy.speak(utter);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+function el(tag,html,onclick){
+  const e=document.createElement(tag);
+  e.innerHTML=html;e.onclick=onclick||null;
+  return e;
+}
+function drawChart(){
+  $("chart").replaceChildren(...[...hira].map((c,i)=>{
+    if(c===" ")return el("span","");
+    const k=kata?toKata(c):c;
+    return el("button",`<b class="jp">${k}</b>${romaji[i]}`,()=>speak(k));
+  }));
+  $("hira").setAttribute("aria-pressed",!kata);
+  $("kata").setAttribute("aria-pressed",kata);
+}
+$("hira").onclick=()=>{kata=false;drawChart()};
+$("kata").onclick=()=>{kata=true;drawChart()};
+
+const words={
+ "ทักทาย":[["おはよう","โอะฮาโย","สวัสดีตอนเช้า"],["こんにちは","คนนิจิวะ","สวัสดีตอนกลางวัน"],["こんばんは","คมบังวะ","สวัสดีตอนเย็น"],["ありがとう","อาริงาโต","ขอบคุณ"],["すみません","สุมิมาเซ็ง","ขอโทษ"],["さようなら","ซาโยนาระ","ลาก่อน"]],
+ "ตัวเลข":[["いち","อิจิ","1"],["に","นิ","2"],["さん","ซัง","3"],["よん","ยง","4"],["ご","โกะ","5"],["ろく","โรกุ","6"],["なな","นานะ","7"],["はち","ฮาจิ","8"],["きゅう","คิว","9"],["じゅう","จู","10"]],
+ "ในห้องเรียน":[["せんせい","เซ็นเซ","ครู"],["がくせい","กักเซ","นักเรียน"],["ほん","ฮง","หนังสือ"],["えんぴつ","เอ็มปิตสึ","ดินสอ"],["がっこう","กักโค","โรงเรียน"]]
+};
+function showWords(name){
+  $("tabs").replaceChildren(...Object.keys(words).map(n=>{
+    const b=el("button",n,()=>showWords(n));
+    b.setAttribute("aria-pressed",n===name);
+    return b;
+  }));
+  $("list").replaceChildren(...words[name].map(([j,r,t])=>{
+    const li=el("li",`<div><b class="jp">${j}</b>${r} : ${t}</div>`);
+    li.append(el("button","ฟังเสียง",()=>speak(j)));
+    return li;
+  }));
+}
+
+let score=0,total=0;
+const pool=[...hira].map((c,i)=>[c,romaji[i]]).filter(p=>p[0]!==" ");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function newQuestion(){
+  const picks=shuffle([...pool]).slice(0,4),answer=picks[0];
+  let done=false;
+  $("q").textContent=answer[0];
+  $("msg").textContent=`คะแนน ${score}/${total}`;
+  const buttons=shuffle(picks).map(p=>{
+    const b=el("button",p[1],()=>{
+      if(done)return;
+      done=true;total++;
+      const right=p===answer;
+      if(right)score++;else b.className="no";
+      buttons[picks.indexOf(answer)].className="ok";
+      $("msg").textContent=`${right?"ถูกต้อง":"ยังไม่ถูก คำตอบคือ "+answer[1]} | คะแนน ${score}/${total}`;
+      speak(answer[0]);
+    });
+    return b;
+  });
+  $("choices").replaceChildren(...buttons);
+}
+$("next").onclick=newQuestion;
+
+drawChart();showWords("ทักทาย");newQuestion();
+</script>
+
+<script>
+const D={
+N5:{v:"水|みず|น้ำ;食べる|たべる|กิน;学校|がっこう|โรงเรียน;友達|ともだち|เพื่อน;駅|えき|สถานี;高い|たかい|แพง, สูง",
+s:[["ถามทาง","[สถานที่] は どこ ですか = ...อยู่ที่ไหน","駅 は どこ ですか|สถานีอยู่ที่ไหน"],["สั่งอาหาร","[ของ] を ください = ขอ...","水 を ください|ขอน้ำหน่อย"]],
+e:"「水」อ่านว่า|みず|ひ|き|かね;学校（　）行きます。|に|を|が|の;「食べる」แปลว่า|กิน|ดื่ม|นอน|ดู;これはわたし（　）本です。|の|を|に|で;きのう映画を（　）。|見ました|見ます|見ましょう|見ています"},
+N4:{v:"予約|よやく|การจอง;準備|じゅんび|การเตรียม;説明|せつめい|การอธิบาย;便利|べんり|สะดวก;届ける|とどける|นำส่ง;都合|つごう|ความสะดวกเรื่องเวลา",
+s:[["ขออนุญาต","[กริยารูป て] も いいですか = ...ได้ไหม","写真 を 撮って も いいですか|ถ่ายรูปได้ไหม"],["เล่าประสบการณ์","[กริยารูป た] ことが あります = เคย...","日本 へ 行った ことが あります|เคยไปญี่ปุ่น"]],
+e:"「予約」อ่านว่า|よやく|よてい|やくそく|ようい;雨が降り（　）です。|そう|らしく|みたい|よう;日本へ行った（　）があります。|こと|もの|ところ|ため;熱があるので休ま（　）ください。|せて|れて|せる|った;「準備」แปลว่า|การเตรียม|การยกเลิก|ประสบการณ์|การอธิบาย"},
+N3:{v:"締め切り|しめきり|กำหนดส่ง;経験|けいけん|ประสบการณ์;相談|そうだん|การปรึกษา;原因|げんいん|สาเหตุ;増える|ふえる|เพิ่มขึ้น;迷惑|めいわく|ความเดือดร้อน",
+s:[["ขอร้องที่ทำงาน","[กริยารูป て] いただけませんか = ช่วย...ได้ไหม (สุภาพ)","もう一度 説明して いただけませんか|ช่วยอธิบายอีกครั้งได้ไหม"],["บอกเป้าหมาย","[กริยา] ように して います = พยายาม...อยู่เสมอ","毎日 日本語を 話す ように しています|พยายามพูดญี่ปุ่นทุกวัน"]],
+e:"「締め切り」แปลว่า|กำหนดส่ง|ตารางเรียน|ใบสมัคร|ผลสอบ;健康の（　）、毎朝走っています。|ために|ように|そうに|ばかり;彼は来る（　）です。(น่าจะมาแน่)|はず|まま|ほど|より;「経験」อ่านว่า|けいけん|けいえい|けっか|けんきゅう;忙しい（　）、手伝ってくれた。|のに|なら|ため|まで"},
+N2:{v:"把握|はあく|การเข้าใจสถานการณ์;妥協|だきょう|การประนีประนอม;検討|けんとう|การพิจารณา;改善|かいぜん|การปรับปรุง;影響|えいきょう|ผลกระทบ;要求|ようきゅう|การเรียกร้อง",
+s:[["ตอบลูกค้า","[กริยารูป た] うえで = หลังจาก...แล้วจึง","確認した うえで ご連絡 いたします|จะตรวจสอบแล้วติดต่อกลับ"],["ประชุม","[คำนาม] に ついて = เกี่ยวกับ...","この件 に ついて 検討 させてください|ขอพิจารณาเรื่องนี้"]],
+e:"「把握」อ่านว่า|はあく|はやく|ひあく|はにぎ;「雨にもかかわらず」แปลว่า|ทั้งที่ฝนตก|เพราะฝนตก|ถ้าฝนตก|ก่อนฝนตก;調査した（　）でお返事します。|うえ|なか|した|まえ;努力した（　）があって合格した。|かい|わけ|せい|ほど;「妥協」แปลว่า|การประนีประนอม|การคัดค้าน|การเลื่อน|การตัดสิน"},
+N1:{v:"忖度|そんたく|การคาดเดาใจผู้อื่น;顕著|けんちょ|เด่นชัด;懸念|けねん|ความกังวล;踏襲|とうしゅう|การสืบทอดแนวทางเดิม;促す|うながす|กระตุ้น;一概に|いちがいに|เหมารวม",
+s:[["กล่าวทางการ","[คำนาม] を もちまして = ณ โอกาส/เวลา...","本日 を もちまして 閉会 いたします|ขอปิดงาน ณ บัดนี้"],["แสดงความเห็น","一概に ...とは 言えない = เหมารวมว่า...ไม่ได้","一概に 悪い とは 言えません|จะเหมาว่าแย่ไม่ได้"]],
+e:"「忖度」อ่านว่า|そんたく|すんど|そんど|すんたく;彼の努力なく（　）成功はなかった。|しては|しても|すると|したら;子どもではある（　）し、泣くな。|まい|べき|らしい|そう;「顕著」แปลว่า|เด่นชัด|คลุมเครือ|ชั่วคราว|รอบคอบ;本日は休業（　）いただきます。|させて|されて|して|なさって"}};
+let lv="N5",timer,passed=0;
+const NS=Object.keys(D);
+try{passed=Number(localStorage.getItem("jp-passed"))||0}catch(e){}
+function levelButtons(){
+  $("levels").replaceChildren(...NS.map((k,i)=>{
+    const b=el("button",i>passed?"🔒 "+k:i<passed?"✅ "+k:k,()=>show(k));
+    b.disabled=i>passed;b.setAttribute("aria-pressed",k===lv);return b;
+  }));
+  $("bar").value=passed;
+  $("status").textContent=passed===5?"ยินดีด้วย! ผ่านครบทุกระดับแล้ว 🎉":`ผ่านแล้ว ${passed}/5 ระดับ ต้องได้ 4/5 ในข้อสอบ ${NS[passed]} เพื่อไปต่อ`;
+}
+const rows=s=>s.split(";").map(x=>x.split("|"));
+function quiz(box,qs,onDone){
+  const items=qs.map(([q,a,...w],i)=>{
+    const f=el("fieldset",`<legend>${i+1}. ${q}</legend>`);
+    shuffle([a,...w]).forEach(c=>f.append(el("label",`<input type="radio" name="${box}${i}" value="${c}"> ${c}`)));
+    return [f,a];
+  });
+  const out=el("p","");
+  const send=el("button","ส่งคำตอบ",()=>{
+    let n=0;
+    items.forEach(([f,a])=>{
+      const c=f.querySelector(":checked"),ok=c&&c.value===a;
+      if(ok)n++;
+      f.className=ok?"ok":"no";f.disabled=true;
+      f.append(el("small","เฉลย: "+a));
+    });
+    send.disabled=true;
+    out.textContent=`ได้ ${n}/${qs.length} คะแนน`;
+    if(onDone)onDone(n,out);
+  });
+  $(box).replaceChildren(...items.map(x=>x[0]),send,out);
+  return send;
+}
+function scene([name,pattern,line]){
+  const [s,th]=line.split("|"),parts=s.split(" "),d=el("div",`<h4>${name}</h4><p>${pattern}<br>ตัวอย่างความหมาย: ${th}</p><p>แบบฝึกหัด: เรียงคำให้เป็นประโยค</p>`);
+  d.className="scene";
+  const ans=el("p",""),msg=el("p",""),bank=el("div","");
+  let got=[];
+  const reset=()=>{
+    got=[];ans.textContent=msg.textContent="";
+    bank.replaceChildren(...shuffle([...parts]).map(p=>{
+      const b=el("button",p,()=>{
+        b.disabled=true;got.push(p);ans.textContent=got.join("");
+        if(got.length===parts.length){
+          const ok=got.join("")===parts.join("");
+          msg.textContent=ok?"ถูกต้อง":"ลองใหม่อีกครั้ง";
+          if(ok)speak(parts.join(""));
+        }
+      });
+      return b;
+    }));
+  };
+  reset();
+  d.append(bank,ans,msg,el("button","เริ่มใหม่",reset));
+  return d;
+}
+function show(n){
+  lv=n;clearInterval(timer);
+  levelButtons();newWrite();
+  $("vocab").replaceChildren(...rows(D[n].v).map(([j,k,t])=>{
+    const li=el("li",`<div><b class="jp">${j}</b>${k} : ${t}</div>`);
+    li.append(el("button","ฟังเสียง",()=>speak(k)));return li;
+  }));
+  $("scenes").replaceChildren(...D[n].s.map(scene));
+  ["box1","box2","game","gmsg","clock"].forEach(i=>$(i).replaceChildren());
+}
+$("ex1").onclick=()=>{
+  const v=rows(D[lv].v);
+  quiz("box1",v.map(([j,,t])=>[`${j} แปลว่า`,t,...shuffle(v.map(x=>x[2]).filter(x=>x!==t)).slice(0,3)]));
+};
+$("play").onclick=()=>{
+  let first=null,left=6,moves=0;
+  const cards=shuffle(rows(D[lv].v).flatMap(([j,,t],i)=>[[j,i],[t,i]]));
+  $("gmsg").textContent="จับคู่คำญี่ปุ่นกับความหมาย";
+  $("game").replaceChildren(...cards.map(([text,id])=>{
+    const b=el("button",text,()=>{
+      if(!first){first={b,id};b.setAttribute("aria-pressed",true);return}
+      if(first.b===b)return;
+      moves++;
+      if(first.id===id){b.disabled=first.b.disabled=true;b.className=first.b.className="ok";left--}
+      first.b.removeAttribute("aria-pressed");first=null;
+      $("gmsg").textContent=left?`เหลือ ${left} คู่`:`ครบแล้ว! ใช้ ${moves} ครั้ง`;
+    });
+    return b;
+  }));
+};
+$("exam").onclick=()=>{
+  clearInterval(timer);
+  let t=180;
+  const send=quiz("box2",rows(D[lv].e),(n,out)=>{
+    clearInterval(timer);
+    const i=NS.indexOf(lv);
+    if(n<4){out.textContent+=" ยังไม่ผ่าน ทบทวนแล้วลองใหม่นะ";return}
+    if(i===passed){passed++;try{localStorage.setItem("jp-passed",passed)}catch(e){}}
+    out.textContent+=" ผ่านแล้ว! 🎉";levelButtons();
+    if(i<4)out.after(el("button","ไปต่อ "+NS[i+1],()=>{show(NS[i+1]);$("lesson").scrollIntoView()}));
+  });
+  const tick=()=>$("clock").textContent=`เวลาเหลือ ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+  tick();
+  timer=setInterval(()=>{t--;tick();if(!t)send.click()},1000);
+};
+const cv=$("pad"),cx=cv.getContext("2d",{willReadFrequently:true});
+const ink=document.createElement("canvas"),ix=ink.getContext("2d",{willReadFrequently:true});
+ink.width=ink.height=cv.width;
+let target="あ",down=false;
+function glyph(c,color){c.fillStyle=color;c.font="220px 'Klee One',serif";c.textAlign="center";c.textBaseline="middle";c.fillText(target,150,160)}
+function clearPad(){
+  cx.clearRect(0,0,300,300);ix.clearRect(0,0,300,300);
+  glyph(cx,"rgba(128,128,128,.28)");$("wmsg").textContent="ลากเส้นทับตัวอักษรสีจาง";
+}
+function newWrite(){
+  const list=lv==="N5"?[...hira.replace(/ /g,"")]:[...rows(D[lv].v).map(r=>r[0]).join("")];
+  target=list[Math.floor(Math.random()*list.length)];
+  document.fonts.load("220px 'Klee One'",target).finally(clearPad);
+}
+function point(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]}
+cv.onpointerdown=e=>{
+  down=true;cv.setPointerCapture(e.pointerId);
+  const [x,y]=point(e);
+  for(const c of[cx,ix]){c.lineWidth=16;c.lineCap=c.lineJoin="round";c.strokeStyle="#d6456b";c.beginPath();c.moveTo(x,y)}
+};
+cv.onpointermove=e=>{if(down)for(const c of[cx,ix]){c.lineTo(...point(e));c.stroke()}};
+cv.onpointerup=cv.onpointercancel=()=>down=false;
+$("check").onclick=()=>{
+  const m=document.createElement("canvas");m.width=m.height=300;
+  const x=m.getContext("2d",{willReadFrequently:true});
+  glyph(x,"#000");
+  const core=x.getImageData(0,0,300,300).data;
+  x.lineWidth=20;x.strokeText(target,150,160);
+  const wide=x.getImageData(0,0,300,300).data,mine=ix.getImageData(0,0,300,300).data;
+  let need=0,hit=0,drawn=0,inside=0;
+  for(let i=3;i<mine.length;i+=4){
+    if(core[i]>128){need++;if(mine[i]>128)hit++}
+    if(mine[i]>128){drawn++;if(wide[i]>20)inside++}
+  }
+  const score=drawn?Math.round(Math.min(hit/need/.7,1)*inside/drawn*100):0;
+  $("wmsg").textContent=`ได้ ${score} คะแนน ${score>=70?"เก่งมาก! 🌸":"ลองเขียนให้ครบและอยู่ในเส้น"}`;
+};
+$("clear").onclick=clearPad;
+$("other").onclick=newWrite;
+$("say").onclick=()=>speak(target);
+show(NS[Math.min(passed,4)]);
+</script>
+</body>
+</html>
